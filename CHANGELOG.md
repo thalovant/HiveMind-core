@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Require Python 3.11 or newer and `filelock>=4.5.1,<5`. If you use Python 3.10, create a new virtual environment with Python 3.11 or later before upgrading.
+
 ## [4.10.2a8](https://github.com/thalovant/HiveMind-core/tree/4.10.2a8) (2026-07-23)
 
 - Expose a fail-closed, bounded protocol-admission entry point for transports

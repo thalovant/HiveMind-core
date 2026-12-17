@@ -33,8 +33,8 @@ one existing XPASS (`test_fifo_order_relay_chain`).
 
 ## Dependency compatibility
 
-Actual install requirements constrain filelock to >=4.5.1,<5 on Python 3.11+ (legacy 3.10 keeps 3.20.3) and the legacy manager
-API to >=0.8.0a1,<0.9. This fork requires `Client.crypto_key`; consumers requiring
+Current installs require Python 3.11+, `filelock>=4.5.1,<5` and the legacy manager
+API (`>=0.8.0a1,<0.9`). This fork requires `Client.crypto_key`; consumers requiring
 the newer manager API need a coordinated migration, not a forced installation.
 Test/integration extras retain the compatible hivescope 0.6 constructor API.
 The test-only shim forwards its existing isolated identity password and replay
