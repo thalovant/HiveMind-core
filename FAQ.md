@@ -1,10 +1,14 @@
 # FAQ
 
-## Why is filelock pinned exactly?
+## Which Python version should I use?
 
-3.20.3 contains the earlier fixes and predates the newer affected features.
-A broad 3.x range can select an affected version. See the primary ranges and
-verified limits in [dependency security](docs/dependency-security.md).
+Use Python 3.11 or later for the patched locking stack. FileLock 4.5.1
+or later in the 4.x series works with combo-lock 0.3.2. Older combo-lock
+versions on PyPI restrict FileLock to 3.x.
+
+Python 3.10 retains FileLock 3.20.3 for compatibility only. It remains
+affected by [published advisories](https://github.com/advisories/GHSA-386w-3w6q-9c53).
+Upgrade the interpreter and reinstall to use the patched packages.
 
 ## Does this alter runtime behavior?
 

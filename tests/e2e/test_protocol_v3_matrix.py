@@ -10,6 +10,7 @@ End-to-end over a real websocket, real master + real client:
 - replayed v3 transport message: rejected, session torn down
 """
 
+from inspect import signature
 import time
 
 import pytest
@@ -37,7 +38,10 @@ def _make_client(url, key, password, name="v3-matrix-client",
                  max_protocol_version=3):
     host, port = url.replace("ws://", "").rstrip("/").split(":")
     port = int(port)
-    identity = NodeIdentity()
+    # Early 1.x clients predate per-application identities. The autouse
+    # fixture isolates the legacy configuration under the test directory.
+    options = {"app_name": name} if "app_name" in signature(NodeIdentity).parameters else {}
+    identity = NodeIdentity(**options)
     identity.access_key = key
     identity.password = password
     identity.default_master = f"ws://{host}"

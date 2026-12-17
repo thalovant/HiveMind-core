@@ -7,18 +7,25 @@ from combo_lock import ComboLock
 from packaging.requirements import Requirement
 
 
-def test_wheel_metadata_keeps_exact_filelock_pin() -> None:
-    """Installed distribution metadata must constrain the actual runtime graph."""
+def test_wheel_metadata_selects_lock_pair_by_python() -> None:
+    """Check the installed graph as well as the markers for other interpreters."""
+    from packaging.version import Version
+
     requirements = [
         Requirement(value)
         for value in metadata("hivemind-core").get_all("Requires-Dist", [])
     ]
-    selected = [item for item in requirements if item.name == "filelock"]
-    assert len(selected) == 1
-    assert str(selected[0].specifier) == "==3.20.3"
-    assert selected[0].marker is None
     assert all(item.url is None for item in requirements)
-    assert version("filelock") == "3.20.3"
+    locks = [item for item in requirements if item.name == "filelock"]
+    assert len(locks) == 2
+    for python in ("3.10", "3.11", "3.13", "3.14"):
+        env = {"python_version": python, "python_full_version": python + ".0"}
+        lock, = [item for item in locks if item.marker.evaluate(env)]
+        expected = "==3.20.3" if python == "3.10" else "<5,>=4.5.1"
+        assert str(lock.specifier) == expected
+    for item in requirements:
+        if item.name in {"filelock", "combo-lock"} and item.marker.evaluate():
+            assert Version(version(item.name)) in item.specifier
 
 
 def test_combo_lock_excludes_other_instances_and_releases(tmp_path: Path) -> None:
