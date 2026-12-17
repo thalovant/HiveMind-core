@@ -1,21 +1,12 @@
 # Dependency Security
 
-The real installation source, `pyproject.toml`, pins `filelock==3.20.3`.
-This maintains the classic FileLock interface accepted by upstream combo-lock's
-`filelock~=3.0` requirement and Python 3.10. No direct URL or scanner exception
-is used, and no claim is made that future advisories cannot affect this version.
+Use Python 3.11 or later for the patched locking stack. FileLock 4.5.1
+or later in the 4.x series works with combo-lock 0.3.2. Older combo-lock
+versions on PyPI restrict FileLock to 3.x.
 
-## Evidence
-
-The GitHub Advisory Database lists older affected ranges `<3.20.1`
-([GHSA-w853-jp5j-5j7f](https://github.com/advisories/GHSA-w853-jp5j-5j7f)) and
-`<3.20.3` ([GHSA-qmgc-5h2g-mvrw](https://github.com/advisories/GHSA-qmgc-5h2g-mvrw)).
-The newer HIGH [GHSA-v4x8-3wr5-3wq8](https://github.com/advisories/GHSA-v4x8-3wr5-3wq8)
-affects `>=3.20.4,<=4.2.0`. The additional
-[GHSA-2g95-wg33-c5x2](https://github.com/advisories/GHSA-2g95-wg33-c5x2)
-affects `>=4.1.0,<=4.2.0` and is fixed in 4.2.1. Exact 3.20.3 is outside the
-reviewed affected ranges; this is not an exhaustive or permanent security
-guarantee. Fresh consumer vulnerability scans remain required.
+Python 3.10 retains FileLock 3.20.3 for compatibility only. It remains
+affected by [published advisories](https://github.com/advisories/GHSA-386w-3w6q-9c53).
+Upgrade the interpreter and reinstall to use the patched packages.
 
 ## Legacy API Boundary
 

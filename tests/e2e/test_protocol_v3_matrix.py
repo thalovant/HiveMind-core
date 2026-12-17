@@ -37,7 +37,7 @@ def _make_client(url, key, password, name="v3-matrix-client",
                  max_protocol_version=3):
     host, port = url.replace("ws://", "").rstrip("/").split(":")
     port = int(port)
-    identity = NodeIdentity()
+    identity = NodeIdentity(app_name=name)
     identity.access_key = key
     identity.password = password
     identity.default_master = f"ws://{host}"
