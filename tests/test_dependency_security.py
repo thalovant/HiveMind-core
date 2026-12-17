@@ -7,25 +7,18 @@ from combo_lock import ComboLock
 from packaging.requirements import Requirement
 
 
-def test_wheel_metadata_selects_lock_pair_by_python() -> None:
-    """Check the installed graph as well as the markers for other interpreters."""
+def test_wheel_metadata_requires_patched_locks() -> None:
+    """Require the same patched pair on every supported interpreter."""
     from packaging.version import Version
 
-    requirements = [
-        Requirement(value)
-        for value in metadata("hivemind-core").get_all("Requires-Dist", [])
-    ]
+    package = metadata("hivemind-core")
+    assert package["Requires-Python"] == ">=3.11"
+    requirements = [Requirement(value) for value in package.get_all("Requires-Dist", [])]
     assert all(item.url is None for item in requirements)
-    locks = [item for item in requirements if item.name == "filelock"]
-    assert len(locks) == 2
-    for python in ("3.10", "3.11", "3.13", "3.14"):
-        env = {"python_version": python, "python_full_version": python + ".0"}
-        lock, = [item for item in locks if item.marker.evaluate(env)]
-        expected = "==3.20.3" if python == "3.10" else "<5,>=4.5.1"
-        assert str(lock.specifier) == expected
-    for item in requirements:
-        if item.name in {"filelock", "combo-lock"} and item.marker.evaluate():
-            assert Version(version(item.name)) in item.specifier
+    for expected in ("filelock>=4.5.1,<5", "combo-lock>=0.3.2,<0.4"):
+        lock = Requirement(expected)
+        assert [item for item in requirements if item.name == lock.name] == [lock]
+        assert Version(version(lock.name)) in lock.specifier
 
 
 def test_combo_lock_excludes_other_instances_and_releases(tmp_path: Path) -> None:

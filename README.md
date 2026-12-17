@@ -171,6 +171,10 @@ To get started, HiveMind Core provides a command-line interface (CLI) for managi
 
 ### Installation
 
+This fork requires **Python 3.11 or newer**. To install this checkout, run `python -m pip install --pre .` from the repository root.
+
+For the published package, run the following command.
+
 ```bash
 pip install hivemind-core
 ```

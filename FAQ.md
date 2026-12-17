@@ -2,13 +2,13 @@
 
 ## Which Python version should I use?
 
-Use Python 3.11 or later for the patched locking stack. FileLock 4.5.1
-or later in the 4.x series works with combo-lock 0.3.2. Older combo-lock
-versions on PyPI restrict FileLock to 3.x.
+This checkout requires Python 3.11 or later and `filelock>=4.5.1,<5`.
+Python 3.10 cannot install the patched dependency. If you use 3.10,
+create a fresh virtual environment with Python 3.11 or later and reinstall
+the project there. Existing releases retain their original requirements.
 
-Python 3.10 retains FileLock 3.20.3 for compatibility only. It remains
-affected by [published advisories](https://github.com/advisories/GHSA-386w-3w6q-9c53).
-Upgrade the interpreter and reinstall to use the patched packages.
+This fork requires `combo-lock>=0.3.2,<0.4` to allow the patched FileLock
+range. See the [FileLock advisory](https://github.com/advisories/GHSA-386w-3w6q-9c53).
 
 ## Does this alter runtime behavior?
 
